@@ -1,6 +1,6 @@
-# Visualització – PAC3
+Visualització – PAC3
 
-**Un terç de les cancel·lacions no les decideix cap client**
+Un terç de les cancel·lacions no les decideix cap client
 
 L'enllaç a la visualització és:
 
