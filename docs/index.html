@@ -11,137 +11,69 @@
 <main>
 
 <header class="hero">
-  <p class="step">PAC3 · Visualització de dades · Storytelling</p>
   <h1>Un terç de les cancel·lacions no les decideix cap client</h1>
-  <p class="subtitle">Què s'amaga darrere del 37&nbsp;% de reserves cancel·lades en dos hotels de Portugal, i per què la dada que sembla més clara és la que més enganya.</p>
-  <p class="byline">Miquel Farràs Busquets · Dades: <i>Hotel booking demand</i> (Antonio, Almeida i Nunes, 2019) · Reserves amb arribada entre juliol de 2015 i agost de 2017</p>
+  <p class="subtitle">Les cancel·lacions de reserves en dos hotels de Portugal, i per què la dada que sembla més clara és la que més enganya.</p>
+  <p class="byline">Miquel Farràs Busquets · Dades: <i>Hotel booking demand</i> (Antonio, Almeida i Nunes, 2019), reserves de juliol de 2015 a agost de 2017</p>
   <div class="kpi" id="kpi"></div>
 </header>
 
 <section>
-  <p class="step">1 · El punt de partida</p>
-  <h2>Gairebé quatre de cada deu reserves no arriben mai a l'hotel</h2>
-  <p>Les dades recullen totes les reserves de dos hotels portuguesos: un hotel urbà a Lisboa (<i>City Hotel</i>) i un complex turístic a l'Algarve (<i>Resort Hotel</i>). Un cop netejades (sense reserves de 0 nits, preus negatius o grups impossibles), queden <b id="n-res"></b> reserves, i <b id="n-can"></b> es van cancel·lar.</p>
-  <p>Per a un hotel, cada cancel·lació és una habitació que cal tornar a vendre, sovint a última hora i a un preu més baix. Per això la pregunta lògica és: <b>quines reserves tenen més risc de cancel·lar-se?</b></p>
-  <p>La intuició diu que el millor escut és el dipòsit no reemborsable: si el client ja ha pagat i no li tornaran els diners, no cancel·larà.</p>
+  <h2>Gairebé 4 de cada 10 reserves es cancel·len</h2>
+  <p>Les dades són de dos hotels portuguesos: un hotel urbà a Lisboa (<i>City Hotel</i>) i un resort a l'Algarve (<i>Resort Hotel</i>). Després de netejar-les queden <b id="n-res"></b> reserves, i <b id="n-can"></b> es van cancel·lar.</p>
+  <p>Per a un hotel, cada cancel·lació és una habitació que s'ha de tornar a vendre, així que interessa saber quines reserves tenen més risc. D'entrada, el més lògic seria pensar que les més segures són les no reemborsables.</p>
 </section>
 
 <section>
-  <p class="step">2 · La sorpresa</p>
-  <h2>Les reserves «no reemborsables» es cancel·len gairebé totes</h2>
-  <p class="chart-title">Percentatge de reserves cancel·lades segons el tipus de dipòsit</p>
-  <p class="chart-sub">Passa el ratolí per sobre de cada barra per veure quantes reserves hi ha a cada grup.</p>
+  <h2>Però les no reemborsables es cancel·len gairebé totes</h2>
+  <p class="chart-title">Reserves cancel·lades segons el tipus de dipòsit</p>
   <div class="chart" id="c-diposit"><div class="tooltip"></div></div>
-  <p>El resultat és exactament el contrari del que esperàvem: <b>el 99,4&nbsp;% de les reserves no reemborsables es van cancel·lar</b>, davant del 28,7&nbsp;% de les que no tenien dipòsit. I no són una anècdota: aporten <b id="n-nr"></b> cancel·lacions, <b>un terç de totes les del període</b>.</p>
-  <p>Una taxa del 99&nbsp;% no s'assembla a cap conducta humana normal. Abans de concloure que «el dipòsit no funciona», cal mirar <b>qui</b> fa aquestes reserves.</p>
+  <p>El 99,4&nbsp;% de les reserves no reemborsables es van cancel·lar, contra el 28,7&nbsp;% de les que no tenien dipòsit. Són <b id="n-nr"></b> cancel·lacions, un terç del total. És una xifra difícil d'explicar amb el comportament normal d'un client.</p>
 </section>
 
 <section>
-  <p class="step">3 · Qui hi ha darrere</p>
-  <h2>No són clients indecisos: són reserves de grups i agències portugueses</h2>
+  <h2>Gairebé totes són de grups i agències portugueses</h2>
   <p class="chart-title">Perfil de les reserves sense dipòsit i de les no reemborsables</p>
   <div class="legend"><span><i class="sw dot" style="background:var(--series-1)"></i>Sense dipòsit</span><span><i class="sw dot" style="background:var(--accent-2)"></i>No reemborsable</span></div>
   <div class="chart" id="c-perfil"><div class="tooltip"></div></div>
-  <p>El perfil és radicalment diferent. Les reserves no reemborsables són gairebé totes de <b>residents a Portugal</b> (97&nbsp;%), venudes per <b>grups o agències de viatges offline</b> (97&nbsp;%) i concentrades a l'hotel de Lisboa. Pràcticament cap no inclou una petició especial (un llit de nadó, una planta alta…), el tipus de detall que deixa un client real quan pensa en la seva estada.</p>
+  <p>El perfil és molt diferent: el 97&nbsp;% són de residents a Portugal i arriben a través de grups o agències, i pràcticament cap inclou peticions especials (un bressol, una habitació concreta…), que és el que sol demanar un client que pensa en la seva estada.</p>
 </section>
 
 <section>
-  <p class="step">4 · Com es cancel·len</p>
-  <h2>Es cancel·len de cop, en blocs de desenes de reserves idèntiques</h2>
-  <p class="chart-title">Cancel·lacions en bloc: 10 o més reserves del mateix hotel, la mateixa agència i la mateixa data d'arribada, anul·lades el mateix dia</p>
-  <p class="chart-sub">Cada cercle és un bloc. L'alçada i la mida indiquen quantes reserves s'hi van cancel·lar alhora.</p>
-  <div class="legend"><span><i class="sw dot" style="background:var(--accent-2)"></i>Blocs de reserves no reemborsables</span><span><i class="sw dot" style="background:var(--series-1)"></i>Blocs de reserves sense dipòsit</span></div>
+  <h2>I es cancel·len en blocs</h2>
+  <p class="chart-title">Blocs de 10 o més reserves iguals (mateix hotel, agència i data d'arribada) cancel·lades el mateix dia</p>
+  <div class="legend"><span><i class="sw dot" style="background:var(--accent-2)"></i>No reemborsables</span><span><i class="sw dot" style="background:var(--series-1)"></i>Sense dipòsit</span></div>
   <div class="chart" id="c-blocs"><div class="tooltip"></div></div>
-  <p>El <b>97&nbsp;%</b> de les cancel·lacions no reemborsables formen part d'un bloc, davant del 12&nbsp;% de les reserves sense dipòsit. El rècord és de <b>180 reserves</b> anul·lades el mateix dia per a una sola data d'arribada.</p>
-  <p class="callout">Tot apunta a <b>bloquejos de places</b> que agències i operadors reserven per endavant i alliberen quan no les venen. Per al sistema de l'hotel compten com a reserves cancel·lades, però darrere no hi ha cap client que hagi canviat d'opinió.</p>
-  <p class="note">És una interpretació, no una certesa: les dades no diuen per què es van cancel·lar. També podria ser una manera concreta de registrar els grups al programari de l'hotel o un error en la variable de dipòsit. Sigui quina sigui la causa, aquestes reserves no es comporten com les d'un client individual i s'han d'analitzar a part.</p>
+  <p>El 97&nbsp;% d'aquestes cancel·lacions formen part d'un bloc, amb un màxim de 180 reserves el mateix dia. En les reserves sense dipòsit passa només en el 12&nbsp;% dels casos. El més probable és que siguin places que les agències reserven per endavant i alliberen si no les venen. Les dades no en diuen el motiu, però en tot cas no semblen clients que canvien de plans.</p>
 </section>
 
 <section>
-  <p class="step">5 · Què queda quan les separem</p>
-  <h2>El risc real creix amb l'antelació de la reserva</h2>
-  <p>Si apartem les no reemborsables, la taxa de cancel·lació baixa del <b id="t-tot"></b> al <b id="t-sense"></b>. Amb aquestes reserves «netes», el patró que sí que respon a conductes de clients és clar: <b>com més temps hi ha entre la reserva i l'arribada, més probable és que es cancel·li</b>.</p>
+  <h2>Sense aquests blocs, el que compta és l'antelació</h2>
+  <p>Si deixem de banda les no reemborsables, la cancel·lació baixa del <b id="t-tot"></b> al <b id="t-sense"></b>. A la resta de reserves es veu que com més antelació, més cancel·lacions: del 9&nbsp;% si es reserva la mateixa setmana al 45&nbsp;% si es fa amb 9-12 mesos. Passa als dos hotels. Amb les no reemborsables incloses (línia discontínua) l'efecte sembla més gran del que és.</p>
   <div class="controls">
     <div class="seg" id="seg-hotel" role="group" aria-label="Hotel">
       <button aria-pressed="true" data-h="all">Tots dos hotels</button>
-      <button aria-pressed="false" data-h="City Hotel">Lisboa (City)</button>
-      <button aria-pressed="false" data-h="Resort Hotel">Algarve (Resort)</button>
+      <button aria-pressed="false" data-h="City Hotel">Lisboa</button>
+      <button aria-pressed="false" data-h="Resort Hotel">Algarve</button>
     </div>
-    <label><input type="checkbox" id="chk-nr" checked> Mostra també el càlcul amb les no reemborsables</label>
+    <label><input type="checkbox" id="chk-nr" checked> Inclou les no reemborsables</label>
   </div>
-  <p class="chart-title">Percentatge de reserves cancel·lades segons els dies d'antelació</p>
-  <div class="legend" id="leg-antel"><span><i class="sw line" style="background:var(--series-1)"></i>Sense no reemborsables</span><span id="leg-nr"><i class="sw dash"></i>Incloent-hi les no reemborsables</span></div>
+  <p class="chart-title">Reserves cancel·lades segons els dies d'antelació</p>
+  <div class="legend"><span><i class="sw line" style="background:var(--series-1)"></i>Sense no reemborsables</span><span id="leg-nr"><i class="sw dash"></i>Amb no reemborsables</span></div>
   <div class="chart" id="c-antel"><div class="tooltip"></div></div>
-  <p>Una reserva feta la mateixa setmana es cancel·la menys d'un 10&nbsp;% de les vegades; una feta amb 9-12 mesos d'antelació, gairebé la meitat. El salt més gran es produeix el primer mes i el patró es repeteix als dos hotels.</p>
-  <p>La línia discontínua mostra per què calia separar les no reemborsables: amb elles, la corba puja uns 10 punts més a partir dels tres mesos, arriba al 67&nbsp;% en l'últim tram i <b>exagera l'efecte de l'antelació</b>, perquè els bloquejos de grups es fan amb molta anticipació (183 dies de mediana).</p>
 </section>
 
 <section>
-  <p class="step">6 · Els senyals del client</p>
-  <h2>Els clients que s'impliquen en la reserva cancel·len la meitat</h2>
-  <p class="chart-title">Percentatge de reserves cancel·lades amb i sense cada senyal (només reserves sense dipòsit)</p>
-  <div class="legend"><span><i class="sw hollow"></i>Sense el senyal</span><span><i class="sw dot" style="background:var(--series-1)"></i>Amb el senyal</span></div>
-  <div class="chart" id="c-senyals"><div class="tooltip"></div></div>
-  <p>Fer una petició especial, haver modificat la reserva o ser client habitual són senyals de compromís, i amb tots tres la cancel·lació es redueix aproximadament a la meitat. En canvi, qui ja ha cancel·lat alguna vegada ho torna a fer en més del 80&nbsp;% dels casos.</p>
-  <p class="note">L'efecte de les peticions especials es manté dins de cada canal de venda (a les agències online passa del 55&nbsp;% al 26&nbsp;%), així que no s'explica només perquè els clients online en fan més. Tot i això, és una correlació: no podem afirmar que la petició «provoqui» que el client no cancel·li.</p>
-</section>
-
-<section>
-  <p class="step">7 · Conclusions</p>
-  <h2>Abans de predir cancel·lacions, cal saber què és una cancel·lació</h2>
+  <h2>Conclusions</h2>
   <ul class="concl">
-    <li><b>Un terç de les cancel·lacions són bloquejos de grups alliberats en bloc.</b> Si es barregen amb la resta, inflen la taxa global (del 29&nbsp;% al 37&nbsp;%) i fan semblar que el dipòsit no reemborsable no serveix per a res.</li>
-    <li><b>Per als clients individuals, l'antelació és el principal indicador de risc:</b> com més lluny queda l'arribada, més marge hi ha per tornar a vendre l'habitació, però també més probabilitat de perdre-la.</li>
-    <li><b>Els senyals de compromís ajuden a afinar:</b> peticions especials, modificacions i fidelitat redueixen el risc a la meitat, mentre que un historial de cancel·lacions el dispara.</li>
-    <li><b>Recomanació:</b> gestionar els contingents d'agències com un producte a part (amb terminis d'alliberament pactats) i fer servir l'antelació i el compromís del client per decidir quanta sobrereserva assumir.</li>
+    <li>Un terç de les cancel·lacions corresponen a blocs de grups i agències, no a decisions de clients. Barrejar-les amb la resta infla la taxa de cancel·lació i fa semblar que el dipòsit no reemborsable no serveix.</li>
+    <li>En les reserves individuals, l'antelació és un bon indicador del risc de cancel·lació.</li>
+    <li>Per això tindria sentit que els hotels gestionessin les reserves d'agències per separat.</li>
   </ul>
-  <p class="note"><b>Limitacions:</b> només són dos hotels d'un mateix grup, a Portugal, entre 2015 i 2017. Les dades són observacionals, de manera que mostren associacions i no causes. No coneixem el motiu real de cada cancel·lació, i la interpretació dels bloquejos de grups és una hipòtesi coherent amb les dades, però no verificada amb l'hotel.</p>
-</section>
-
-<section class="process">
-  <p class="step">Annex</p>
-  <h2>Com s'ha construït aquesta història</h2>
-  <details open>
-    <summary>Preguntes inicials, hipòtesis i què ha passat amb cadascuna</summary>
-    <table>
-      <thead><tr><th>Pregunta</th><th>Hipòtesi inicial</th><th>Resultat</th></tr></thead>
-      <tbody>
-        <tr><td>Les reserves no reemborsables es cancel·len menys?</td><td>Sí, molt menys.</td><td><span class="verdict no">Refutada.</span> Es cancel·len el 99,4&nbsp;%. Això m'ha portat a investigar qui les fa i ha acabat sent l'eix de la història.</td></tr>
-        <tr><td>Les reserves amb molta antelació es cancel·len més?</td><td>Sí.</td><td><span class="verdict yes">Confirmada amb matisos.</span> L'efecte es manté als dos hotels, però és més suau del que semblava abans d'apartar les no reemborsables.</td></tr>
-        <tr><td>Els residents a Portugal cancel·len més?</td><td>Sí, perquè els és més fàcil reprogramar.</td><td><span class="verdict">Matisada.</span> La diferència es concentra a grups i agències offline (58&nbsp;% contra 2&nbsp;%). És el mateix fenomen dels blocs, no una conducta diferent dels clients.</td></tr>
-        <tr><td>El resort és més car que l'hotel urbà?</td><td>Només a l'estiu.</td><td><span class="verdict yes">Confirmada.</span> El resort va de 47&nbsp;€ al gener a 180&nbsp;€ a l'agost. És un resultat previsible i l'he descartat per a la història.</td></tr>
-      </tbody>
-    </table>
-  </details>
-  <details>
-    <summary>Taula de troballes i decisions</summary>
-    <table>
-      <thead><tr><th>Troballa</th><th>Evidència</th><th>Limitacions o alternatives</th><th>Decisió</th></tr></thead>
-      <tbody>
-        <tr><td>Les no reemborsables es cancel·len el 99,4&nbsp;% i són un terç de les cancel·lacions</td><td>Taxa per dipòsit; perfil (97&nbsp;% Portugal, 97&nbsp;% grups o agències, 0,2&nbsp;% peticions, 93&nbsp;% files duplicades); 97&nbsp;% cancel·lades en blocs de 10 o més</td><td>Causa desconeguda: alliberament de contingents, pràctica de registre o error de codificació</td><td><b>Escollida</b> com a eix: contradiu la hipòtesi, té evidència convergent i canvia la lectura de totes les altres xifres</td></tr>
-        <tr><td>Més antelació, més cancel·lació</td><td>Del 9&nbsp;% (0-7 dies) al 45&nbsp;% (271-365 dies), als dos hotels</td><td>Correlació; l'antelació va lligada al canal i a la temporada</td><td><b>Inclosa</b> com a «el que queda» quan s'aparta l'artefacte</td></tr>
-        <tr><td>Els residents a Portugal cancel·len més</td><td>40&nbsp;% contra 23&nbsp;% sense dipòsit</td><td>Desapareix gairebé del tot fora de grups i agències offline</td><td><b>Integrada</b> dins la primera: no és una troballa independent</td></tr>
-        <tr><td>Els senyals de compromís redueixen la cancel·lació</td><td>Peticions: 35&nbsp;% contra 22&nbsp;%; es manté dins de cada canal</td><td>Causalitat inversa possible; el pàrquing s'ha descartat perquè probablement es registra en arribar (fuita d'informació)</td><td><b>Inclosa</b> com a senyal complementari</td></tr>
-        <tr><td>El resort és molt més estacional en preu</td><td>Preu diari mitjà (ADR) mitjà mensual</td><td>Previsible</td><td><b>Descartada</b></td></tr>
-      </tbody>
-    </table>
-  </details>
-  <details>
-    <summary>Evolució de la idea principal (<i>Big Idea</i>)</summary>
-    <p><b>Versió inicial:</b> «Les reserves fetes amb molta antelació i sense dipòsit són les que més es cancel·len; demanar un dipòsit no reemborsable és la millor manera de protegir-se.»</p>
-    <p><b>Versió final:</b> «Un terç de les cancel·lacions d'aquests hotels no són decisions de clients sinó bloquejos de grups alliberats en bloc; només separant-los es veu que el risc real d'un client depèn de l'antelació i del seu compromís amb la reserva.»</p>
-    <p><b>Per què va canviar:</b> el 99,4&nbsp;% de cancel·lacions no reemborsables contradeia la primera versió. En investigar-ne el perfil i el patró temporal, vaig veure que no eren comparables amb la resta de reserves.</p>
-  </details>
-  <details>
-    <summary>Eines i procés</summary>
-    <p><b>Exploració:</b> R i ggplot2, a partir del notebook <code>hotel_bookings.R</code> i d'un script propi (<code>analisi_propia.R</code>) que aplica la mateixa neteja, contrasta les troballes i exporta les dades agregades.</p>
-    <p><b>Visualització:</b> D3.js en una pàgina web estàtica publicada a GitHub Pages. He triat un format d'article vertical (introducció, sorpresa, explicació, resolució i conclusió) perquè la història depèn de l'ordre: primer cal veure la dada sorprenent i després entendre-la. La interactivitat és mínima i té una funció concreta: comparar hotels i veure l'efecte d'incloure o no les no reemborsables.</p>
-    <p><b>Color:</b> el taronja s'utilitza només per a l'anomalia (no reemborsables o blocs) i el blau per a la resta, de manera que el color sempre té el mateix significat al llarg de tota la història. La paleta s'ha validat per a daltonisme i per al mode fosc.</p>
-  </details>
+  <p class="note"><b>Limitacions:</b> són només dos hotels i uns dos anys de dades, i les dades mostren relacions, no causes. L'explicació dels blocs és una hipòtesi que no es pot confirmar amb aquestes dades.</p>
 </section>
 
 <footer>
-  <p class="source">Font: Antonio, N., Almeida, A. i Nunes, L. (2019). <i>Hotel booking demand datasets</i>. Data in Brief, 22, 41-49. Neteja de dades: reserves amb menys de 5 adults, nens o nadons, preu diari entre 0 i 1.000&nbsp;€ i almenys una nit. Visualització: D3.js.</p>
+  <p class="source">Font: Antonio, N., Almeida, A. i Nunes, L. (2019). <i>Hotel booking demand datasets</i>. Data in Brief, 22, 41-49. Visualització feta amb D3.js.</p>
 </footer>
 
 </main>
@@ -170,14 +102,14 @@ function hbar(x0, x1, y, h, r = 4) {
   return `M${x0},${y}H${x1 - rr}Q${x1},${y} ${x1},${y + rr}V${y + h - rr}Q${x1},${y + h} ${x1 - rr},${y + h}H${x0}Z`;
 }
 
-Promise.all(["resum", "diposit", "perfil", "blocs", "antelacio", "senyals"].map(f => d3.json(`data/${f}.json`)))
-.then(([resum, diposit, perfil, blocs, antel, senyals]) => {
+Promise.all(["resum", "diposit", "perfil", "blocs", "antelacio"].map(f => d3.json(`data/${f}.json`)))
+.then(([resum, diposit, perfil, blocs, antel]) => {
 
   // ---------- KPIs & inline numbers ----------
   d3.select("#kpi").html(`
     <div><strong>${num(resum.reserves)}</strong>reserves analitzades</div>
     <div><strong>${pct(resum.taxa)}</strong>es van cancel·lar</div>
-    <div><strong class="hl">${pct0(resum.nr_cancel / resum.cancel)}</strong>de les cancel·lacions són «no reemborsables»</div>`);
+    <div><strong class="hl">${pct0(resum.nr_cancel / resum.cancel)}</strong>de les cancel·lacions són no reemborsables</div>`);
   d3.select("#n-res").text(num(resum.reserves));
   d3.select("#n-can").text(num(resum.cancel));
   d3.select("#n-nr").text(num(resum.nr_cancel));
@@ -336,39 +268,6 @@ Promise.all(["resum", "diposit", "perfil", "blocs", "antelacio", "senyals"].map(
     draw();
   }
 
-  // ---------- Chart 5: commitment signals ----------
-  {
-    const names = { peticions: "Ha fet alguna petició especial", canvis: "Ha modificat la reserva",
-                    repetidor: "És client habitual", cancel_previa: "Ja havia cancel·lat alguna reserva" };
-    const rows = Object.keys(names).map(k => {
-      const no = senyals.find(d => d.senyal === k && !d.s), si = senyals.find(d => d.senyal === k && d.s);
-      return { k, no, si };
-    });
-    const m = { top: 8, right: 40, bottom: 28, left: 250 }, H = m.top + m.bottom + rows.length * 48;
-    const sel = d3.select("#c-senyals"), tt = tooltip(sel);
-    const svg = sel.append("svg").attr("viewBox", [0, 0, W, H]);
-    const x = d3.scaleLinear([0, 1], [m.left, W - m.right]);
-    const y = d3.scalePoint(rows.map(d => d.k), [m.top + 18, H - m.bottom - 18]);
-    svg.append("g").attr("class", "grid").attr("transform", `translate(0,${H - m.bottom})`)
-      .call(d3.axisBottom(x).ticks(5).tickSize(-(H - m.top - m.bottom)).tickFormat(""));
-    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.bottom})`)
-      .call(d3.axisBottom(x).ticks(5).tickFormat(pct0).tickSizeOuter(0)).call(g => g.select(".domain").remove());
-    const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", d => `translate(0,${y(d.k)})`);
-    g.append("text").attr("x", m.left - 14).attr("dy", "0.35em").attr("text-anchor", "end")
-      .style("font-size", "13px").style("fill", "var(--text-primary)").text(d => names[d.k]);
-    g.append("line").attr("x1", d => x(d.no.taxa)).attr("x2", d => x(d.si.taxa)).attr("stroke", "var(--grid)").attr("stroke-width", 4).attr("stroke-linecap", "round");
-    g.append("circle").attr("cx", d => x(d.no.taxa)).attr("r", 6).attr("fill", "var(--surface)").attr("stroke", "var(--text-muted)").attr("stroke-width", 2);
-    g.append("circle").attr("cx", d => x(d.si.taxa)).attr("r", 7).attr("fill", "var(--series-1)").attr("stroke", "var(--surface)").attr("stroke-width", 2);
-    g.append("text").attr("class", "annot").attr("dy", "0.35em")
-      .attr("x", d => x(d.no.taxa) + (d.no.taxa > d.si.taxa ? 12 : -12)).attr("text-anchor", d => d.no.taxa > d.si.taxa ? "start" : "end")
-      .text(d => pct0(d.no.taxa));
-    g.append("text").attr("class", "annot-strong").attr("dy", "0.35em")
-      .attr("x", d => x(d.si.taxa) + (d.si.taxa > d.no.taxa ? 12 : -12)).attr("text-anchor", d => d.si.taxa > d.no.taxa ? "start" : "end")
-      .text(d => pct0(d.si.taxa));
-    g.append("rect").attr("x", m.left).attr("width", W - m.left - m.right).attr("y", -22).attr("height", 44).attr("fill", "transparent")
-      .on("pointermove", (e, d) => tt.show(e, `<b>${names[d.k]}</b><br>Sí: ${pct(d.si.taxa)} cancel·lades (${num(d.si.n)} reserves)<br>No: ${pct(d.no.taxa)} cancel·lades (${num(d.no.n)} reserves)`))
-      .on("pointerleave", tt.hide);
-  }
 });
 </script>
 </body>

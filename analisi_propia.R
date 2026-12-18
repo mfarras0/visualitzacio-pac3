@@ -172,7 +172,7 @@ x %>% filter(is_canceled == 0) %>% group_by(hotel, arrival_date_month) %>%
 # | T1. Les reserves "no reemborsables" es cancel·len el 99,4 % de les vegades, i són 1/3 de totes les cancel·lacions | Taxa per deposit_type; perfil (97 % Portugal, 88 % City, 97 % grups/agència, 0,2 % peticions, 93 % files duplicades); 97 % de les cancel·lacions en blocs de >= 10 reserves idèntiques (fins a 180) | No sabem el motiu real: pot ser l'alliberament de bloquejos de places (allotments) d'agències, una manera de registrar-les del sistema o un error de codificació de deposit_type. Només dos hotels i un període (2015-2017) | ESCOLLIDA com a eix de la història: contradiu la hipòtesi inicial, té evidència múltiple i convergent i canvia com cal llegir totes les altres xifres de cancel·lació |
 # | T2. Com més antelació, més cancel·lació, fins i tot sense les Non Refund | Taxa per trams d'antelació: 9 % (<= 7 dies) -> 45 % (271-365 dies); es manté als dos hotels | Correlació, no causalitat; antelació llarga es correlaciona amb canal i temporada | INCLOSA com a segona part: és el que queda quan apartem l'artefacte i és útil per a la gestió |
 # | T3. Els residents a Portugal cancel·len més | 40 % vs 23 % sense dipòsit | La diferència desapareix gairebé fora de Groups i Offline TA/TO: és el mateix fenomen de blocs | INTEGRADA dins T1 (no és una troballa independent) |
-# | T4. Les peticions especials i ser client repetidor redueixen la cancel·lació | 39 % vs 22 % (City), es manté dins de cada canal | Pot ser que el client compromès faci peticions i no a l'inrevés | INCLOSA com a senyal complementari |
+# | T4. Les peticions especials i ser client repetidor redueixen la cancel·lació | 39 % vs 22 % (City), es manté dins de cada canal | Pot ser que el client compromès faci peticions i no a l'inrevés | DESCARTADA per a la història: és secundària i allargaria la narrativa sense reforçar la idea principal |
 # | T5. El resort és molt més estacional en preu | ADR mediana mensual | Previsible; poc rellevant per a la pregunta de cancel·lacions | DESCARTADA per a la història |
 
 # ------------------------------------------------------------------------------
@@ -213,4 +213,3 @@ blocs <- x %>% filter(en_bloc) %>%
 w(blocs, "blocs.json")
 
 w(antel, "antelacio.json")
-w(senyals, "senyals.json")
