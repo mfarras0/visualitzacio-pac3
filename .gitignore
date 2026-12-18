@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+._*
+
+# Editors / R
+.vscode/
+.idea/
+.Rhistory
+.RData
+.Rproj.user/
+
+# Material del curs i dades originals (no es publiquen)
+*.pdf
+*.csv
+hotel_bookings.R
+enunciat.md
+
+# Vídeo i notes privades
+*.mov
+*.mp4
+guio-video*.md
+
+# Claude Code
+.claude/settings.local.json
